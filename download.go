@@ -3,6 +3,7 @@ package cmd
 import (
 	"fmt"
 	"os"
+	"os/exec"
 
 	"github.com/fatih/color"
 	"github.com/spf13/cobra"
@@ -130,11 +131,8 @@ func runDownload(cmd *cobra.Command, args []string) error {
 	fmt.Println()
 	bold.Printf("✅ All done! Files are at: %s\n\n", dest)
 
-	// Print S3 object list
-	if err := ul.ListUploaded(); err == nil {
-		// best effort, ignore errors
-		_ = err
-	}
+	// Print S3 object list (best effort)
+	_ = ul.ListUploaded()
 
 	return nil
 }
@@ -177,7 +175,7 @@ func init() {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ok := true
 			for _, bin := range []string{"aria2c", "rclone"} {
-				if _, err := os.LookupEnv("PATH"); err {
+				if _, err := exec.LookPath(bin); err == nil {
 					color.Green("✓ %s found", bin)
 				} else {
 					color.Red("✗ %s not found", bin)
