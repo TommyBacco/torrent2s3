@@ -2,15 +2,14 @@ package cmd
 
 import (
 	"fmt"
-	"os"
 	"os/exec"
 
 	"github.com/fatih/color"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
-	"github.com/yourusername/torrent2s3/internal/cleanup"
-	"github.com/yourusername/torrent2s3/internal/downloader"
-	"github.com/yourusername/torrent2s3/internal/uploader"
+	"github.com/TommyBacco/torrent2s3/internal/cleanup"
+	"github.com/TommyBacco/torrent2s3/internal/downloader"
+	"github.com/TommyBacco/torrent2s3/internal/uploader"
 )
 
 var (
