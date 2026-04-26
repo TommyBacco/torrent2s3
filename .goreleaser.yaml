@@ -1,0 +1,53 @@
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    main: .
+    binary: torrent2s3
+
+archives:
+  - formats:
+      - tar.gz
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+brews:
+  - name: torrent2s3
+    repository:
+      owner: TommyBacco
+      name: homebrew-tap
+      token: "{{ .Env.GITHUB_TOKEN }}"
+    homepage: https://github.com/TommyBacco/torrent2s3
+    description: Download a magnet/torrent via aria2c and upload to S3 via rclone
+    dependencies:
+      - name: aria2
+      - name: rclone
+    install: |
+      bin.install "torrent2s3"
+    test: |
+      system "#{bin}/torrent2s3 version"
