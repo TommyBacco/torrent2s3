@@ -1,0 +1,33 @@
+# Binaries
+torrent2s3
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go build artifacts
+*.test
+*.out
+/vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Env / secrets
+.env
+*.env
+
+# Config overrides
+.torrent2s3.yaml
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
